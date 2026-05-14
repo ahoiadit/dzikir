@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d4f3c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dzikir">
+<title>Dzikir Pagi & Petang</title>
+
+<link rel="manifest" href='data:application/manifest+json,{"name":"Dzikir Pagi %26 Petang","short_name":"Dzikir","description":"Dzikir Pagi%2C Petang%2C dan Setelah Shalat Fardhu","start_url":"./","display":"standalone","orientation":"portrait","background_color":"%23f5ead3","theme_color":"%230d4f3c","icons":[{"src":"data:image/svg%2Bxml,%3Csvg xmlns%3D%22http%3A//www.w3.org/2000/svg%22 viewBox%3D%220 0 192 192%22%3E%3Crect width%3D%22192%22 height%3D%22192%22 rx%3D%2236%22 fill%3D%22%230d4f3c%22/%3E%3Ctext x%3D%2296%22 y%3D%22128%22 text-anchor%3D%22middle%22 font-size%3D%22120%22 fill%3D%22%23c9a961%22 font-family%3D%22serif%22%3E%D8%B0%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"},{"src":"data:image/svg%2Bxml,%3Csvg xmlns%3D%22http%3A//www.w3.org/2000/svg%22 viewBox%3D%220 0 512 512%22%3E%3Crect width%3D%22512%22 height%3D%22512%22 rx%3D%2296%22 fill%3D%22%230d4f3c%22/%3E%3Ctext x%3D%22256%22 y%3D%22340%22 text-anchor%3D%22middle%22 font-size%3D%22320%22 fill%3D%22%23c9a961%22 font-family%3D%22serif%22%3E%D8%B0%3C/text%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml"}]}'>
+
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="%230d4f3c"/><text x="96" y="128" text-anchor="middle" font-size="120" fill="%23c9a961" font-family="serif">ذ</text></svg>'>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --bg: #f5ead3;
+  --bg-pattern: #ebdfc0;
+  --card: #fdf6e3;
+  --card-edge: #e8dcb8;
+  --emerald: #0d4f3c;
+  --emerald-deep: #083023;
+  --emerald-light: #1a6b54;
+  --gold: #b8860b;
+  --gold-light: #c9a961;
+  --ink: #2c1810;
+  --ink-soft: #5d4530;
+  --muted: #8a7350;
+  --shadow: rgba(13, 79, 60, 0.12);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-image:
+    radial-gradient(circle at 10% 20%, var(--bg-pattern) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, var(--bg-pattern) 0%, transparent 40%);
+}
+
+.app-header {
+  background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald) 100%);
+  color: var(--bg);
+  padding: max(env(safe-area-inset-top), 1rem) 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.header-inner {
+  padding: 0.6rem 0 0.4rem;
+  text-align: center;
+  position: relative;
+}
+
+.bismillah {
+  font-family: 'Amiri', serif;
+  font-size: 1.4rem;
+  color: var(--gold-light);
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.02em;
+}
+
+.app-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.3rem auto 0;
+  opacity: 0.4;
+}
+.ornament span {
+  height: 1px;
+  background: var(--gold-light);
+  flex: 0 0 30px;
+}
+.ornament svg { width: 14px; height: 14px; fill: var(--gold-light); }
+
+.tabs {
+  display: flex;
+  background: var(--emerald-deep);
+  position: sticky;
+  top: calc(max(env(safe-area-inset-top), 1rem) + 3.4rem);
+  z-index: 99;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.tab {
+  flex: 1;
+  padding: 0.85rem 0.3rem;
+  background: transparent;
+  border: none;
+  color: rgba(245, 234, 211, 0.55);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.25s, background 0.25s;
+  position: relative;
+}
+
+.tab.active {
+  color: var(--gold-light);
+  background: rgba(0,0,0,0.2);
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--gold-light);
+}
+
+main {
+  padding: 1.2rem 0.9rem 6rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.tab-pane { display: none; animation: fadeIn 0.3s ease; }
+.tab-pane.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-intro {
+  background: var(--card);
+  border: 1px solid var(--card-edge);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  position: relative;
+}
+.section-intro::before, .section-intro::after {
+  content: '❦';
+  color: var(--gold);
+  font-size: 0.85rem;
+  margin: 0 0.5rem;
+  font-style: normal;
+}
+
+.dzikir-card {
+  background: var(--card);
+  border-radius: 14px;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px var(--shadow), 0 4px 12px rgba(13,79,60,0.06);
+  overflow: hidden;
+  border: 1px solid var(--card-edge);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dzikir-card.completed {
+  background: linear-gradient(135deg, #fdf6e3 0%, #f0f5e8 100%);
+  border-color: var(--emerald-light);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  background: linear-gradient(to right, var(--emerald) 0%, var(--emerald-light) 100%);
+  color: var(--bg);
+}
+
+.card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+  text-transform: uppercase;
+}
+
+.card-target {
+  background: var(--gold);
+  color: var(--emerald-deep);
+  padding: 0.2rem 0.7rem;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  font-family: 'Lora', serif;
+}
+
+.arabic {
+  font-family: 'Amiri', serif;
+  font-size: 1.7rem;
+  line-height: 2.3;
+  text-align: right;
+  direction: rtl;
+  padding: 1.1rem 1.1rem 0.6rem;
+  color: var(--emerald-deep);
+  font-weight: 400;
+}
+
+.arabic.small { font-size: 1.45rem; line-height: 2.1; }
+
+.translation {
+  padding: 0.4rem 1.1rem 0.8rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  line-height: 1.7;
+  border-top: 1px dashed var(--card-edge);
+  margin-top: 0.4rem;
+  padding-top: 0.8rem;
+}
+
+.faedah {
+  background: rgba(184, 134, 11, 0.08);
+  border-left: 3px solid var(--gold);
+  margin: 0 1rem 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.faedah strong { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; letter-spacing: 0.05em; }
+
+.source {
+  font-size: 0.72rem;
+  color: var(--muted);
+  padding: 0 1.1rem 0.7rem;
+  font-style: italic;
+}
+
+.counter-row {
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid var(--card-edge);
+  background: rgba(245, 234, 211, 0.4);
+}
+
+.counter-btn {
+  flex: 1;
+  padding: 1.1rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--emerald-deep);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.15s;
+}
+
+.counter-btn:active { background: rgba(13,79,60,0.08); }
+
+.counter-display {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--emerald);
+  min-width: 3rem;
+  text-align: center;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-display .target {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.counter-reset {
+  width: 52px;
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--card-edge);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: color 0.15s, background 0.15s;
+}
+.counter-reset:active { background: rgba(0,0,0,0.04); color: var(--ink); }
+
+.checkmark {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--emerald);
+  color: var(--bg);
+  font-size: 0.7rem;
+  line-height: 18px;
+  text-align: center;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+
+.install-banner {
+  position: fixed;
+  bottom: max(env(safe-area-inset-bottom), 1rem);
+  left: 1rem;
+  right: 1rem;
+  background: var(--emerald-deep);
+  color: var(--bg);
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  display: none;
+  align-items: center;
+  gap: 0.8rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  z-index: 200;
+  animation: slideUp 0.4s ease;
+  max-width: 700px;
+  margin: 0 auto;
+}
+@keyframes slideUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.install-banner.show { display: flex; }
+
+.install-banner-text { flex: 1; font-size: 0.85rem; line-height: 1.4; }
+.install-banner-text strong { color: var(--gold-light); font-family: 'Cormorant Garamond', serif; }
+.install-banner button {
+  background: var(--gold);
+  color: var(--emerald-deep);
+  border: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+.install-banner .close-x {
+  background: transparent;
+  color: var(--bg);
+  padding: 0.3rem 0.5rem;
+  font-size: 1.2rem;
+  opacity: 0.6;
+}
+
+.settings-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0 0.2rem 0.8rem;
+}
+.settings-btn {
+  background: var(--card);
+  border: 1px solid var(--card-edge);
+  color: var(--ink-soft);
+  padding: 0.4rem 0.8rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.settings-btn:active { background: var(--card-edge); }
+
+.tab-pane::before {
+  content: '';
+  display: block;
+  height: 8px;
+  margin-bottom: 0.5rem;
+  background-image: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+  opacity: 0.3;
+  mask-image: radial-gradient(circle, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle, black 30%, transparent 70%);
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-style: italic;
+}
+
+@media (min-width: 600px) {
+  .arabic { font-size: 1.9rem; }
+  .arabic.small { font-size: 1.6rem; }
+  main { padding: 1.5rem 1.2rem 6rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="app-title">Dzikir Pagi · Petang · Setelah Sholat</div>
+    <div class="ornament">
+      <span></span>
+      <svg viewBox="0 0 24 24"><path d="M12 2 L14 9 L22 9 L16 14 L18 22 L12 17 L6 22 L8 14 L2 9 L10 9 Z"/></svg>
+      <span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="pagi">Pagi</button>
+  <button class="tab" data-tab="petang">Petang</button>
+  <button class="tab" data-tab="sholat">Setelah Sholat</button>
+</nav>
+
+<main>
+  <div class="settings-row">
+    <button class="settings-btn" id="resetAllBtn">↻ Reset Hitungan</button>
+  </div>
+
+  <section class="tab-pane active" id="pane-pagi">
+    <div class="section-intro">
+      Dibaca antara Subuh hingga matahari bergeser ke barat
+    </div>
+    <div id="list-pagi"></div>
+  </section>
+
+  <section class="tab-pane" id="pane-petang">
+    <div class="section-intro">
+      Dibaca dari Maghrib hingga pertengahan malam
+    </div>
+    <div id="list-petang"></div>
+  </section>
+
+  <section class="tab-pane" id="pane-sholat">
+    <div class="section-intro">
+      Dibaca segera setelah salam dari shalat fardhu
+    </div>
+    <div id="list-sholat"></div>
+  </section>
+
+  <footer>
+    Sumber: Syaikh Sa'id bin Ali al-Qohthoni &amp;<br>
+    Syaikh Abdullah bin Shalih al-Fauzan
+  </footer>
+</main>
+
+<div class="install-banner" id="installBanner">
+  <div class="install-banner-text">
+    <strong>Pasang sebagai aplikasi</strong><br>
+    Tap menu browser → "Tambahkan ke layar utama"
+  </div>
+  <button class="close-x" onclick="document.getElementById('installBanner').classList.remove('show')">×</button>
+</div>
+
+<script>
+const dzikirData = {
+  pagi: [
+    {
+      ar: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ ۞ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+      tr: "Aku berlindung kepada Allah dari godaan syaitan yang terkutuk. Allah, tidak ada ilah (yang berhak disembah) melainkan Dia, yang hidup kekal lagi terus menerus mengurus (makhluk-Nya). Dia tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafa'at di sisi-Nya tanpa seizin-Nya. Dia mengetahui apa-apa yang di hadapan mereka dan di belakang mereka. Mereka tidak mengetahui apa-apa dari ilmu Allah melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dia tidak merasa berat memelihara keduanya. Dan Dia Maha Tinggi lagi Maha besar. (QS. Al-Baqarah: 255)",
+      target: 1,
+      faedah: "Siapa yang membacanya ketika pagi, maka ia akan dilindungi (oleh Allah dari berbagai gangguan) hingga petang.",
+      src: "HR. Al-Hakim. Dishahihkan Syaikh Al-Albani."
+    },
+    {
+      ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+      tr: "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Dialah Allah, Yang Maha Esa. Allah adalah ilah yang bergantung kepada-Nya segala urusan. Dia tidak beranak dan tiada pula diperanakkan, dan tidak ada seorang pun yang setara dengan Dia. (QS. Al-Ikhlas: 1-4)",
+      target: 3,
+      src: "HR. Abu Dawud no. 5082, Tirmidzi no. 3575. Hasan."
+    },
+    {
+      ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِنْ شَرِّ مَا خَلَقَ ۞ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۞ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+      tr: "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Aku berlindung kepada Rabb yang menguasai Shubuh, dari kejahatan makhluk-Nya, dan dari kejahatan malam apabila telah gelap gulita, dan dari kejahatan-kejahatan wanita tukang sihir yang menghembus pada buhul-buhul, dan dari kejahatan orang yang dengki apabila ia dengki. (QS. Al-Falaq: 1-5)",
+      target: 3,
+      src: "HR. Abu Dawud no. 5082, Tirmidzi no. 3575. Hasan."
+    },
+    {
+      ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ ۞ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَالنَّاسِ",
+      tr: "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Aku berlindung kepada Rabb manusia. Raja manusia. Sembahan manusia, dari kejahatan (bisikan) syaitan yang biasa bersembunyi, yang membisikkan (kejahatan) ke dalam dada manusia, dari jin dan manusia. (QS. An-Naas: 1-6)",
+      target: 3,
+      faedah: "Siapa yang mengucapkan tiga surat ini (Al-Ikhlas, Al-Falaq, An-Naas) masing-masing tiga kali ketika pagi dan petang, maka segala sesuatu akan dicukupkan untuknya.",
+      src: "HR. Abu Dawud no. 5082, Tirmidzi no. 3575. Hasan."
+    },
+    {
+      ar: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+      tr: "Kami telah memasuki waktu pagi dan kerajaan hanya milik Allah, segala puji bagi Allah. Tidak ada ilah (yang berhak disembah) kecuali Allah semata, tiada sekutu bagi-Nya. Milik Allah kerajaan dan bagi-Nya pujian. Dia-lah Yang Mahakuasa atas segala sesuatu. Wahai Rabbku, aku mohon kepada-Mu kebaikan di hari ini dan kebaikan sesudahnya. Aku berlindung kepada-Mu dari kejahatan hari ini dan kejahatan sesudahnya. Wahai Rabbku, aku berlindung kepada-Mu dari kemalasan dan kejelekan di hari tua. Wahai Rabbku, aku berlindung kepada-Mu dari siksaan di neraka dan siksaan di alam kubur.",
+      target: 1,
+      src: "HR. Muslim no. 2723."
+    },
+    {
+      ar: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
+      tr: "Ya Allah, dengan rahmat dan pertolongan-Mu kami memasuki waktu pagi, dan dengan rahmat dan pertolongan-Mu kami memasuki waktu petang. Dengan rahmat dan pertolongan-Mu kami hidup dan dengan kehendak-Mu kami mati. Dan kepada-Mu kebangkitan (bagi semua makhluk).",
+      target: 1,
+      src: "HR. Tirmidzi no. 3391, Abu Dawud no. 5068. Shahih."
+    },
+    {
+      ar: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+      tr: "Ya Allah, Engkau adalah Rabbku, tidak ada ilah yang berhak disembah kecuali Engkau, Engkaulah yang menciptakanku. Aku adalah hamba-Mu. Aku akan setia pada perjanjianku pada-Mu (yaitu aku akan mentauhidkan-Mu) semampuku dan aku yakin akan janji-Mu (berupa surga untukku). Aku berlindung kepada-Mu dari kejelekan yang kuperbuat. Aku mengakui nikmat-Mu kepadaku dan aku mengakui dosaku. Oleh karena itu, ampunilah aku. Sesungguhnya tiada yang mengampuni dosa kecuali Engkau. (Sayyidul Istighfar)",
+      target: 1,
+      faedah: "Barangsiapa mengucapkan dzikir ini di siang hari dalam keadaan penuh keyakinan, lalu ia mati pada hari tersebut sebelum petang hari, maka ia termasuk penghuni surga. Barangsiapa yang mengucapkannya di malam hari dalam keadaan penuh keyakinan, lalu ia mati sebelum pagi, maka ia termasuk penghuni surga.",
+      src: "HR. Bukhari no. 6306."
+    },
+    {
+      ar: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ",
+      tr: "Ya Allah, selamatkan tubuhku (dari penyakit dan yang tidak aku inginkan). Ya Allah, selamatkan pendengaranku (dari penyakit dan maksiat atau sesuatu yang tidak aku inginkan). Ya Allah, selamatkan penglihatanku, tiada Tuhan (yang berhak disembah) kecuali Engkau. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kekufuran dan kefakiran. Aku berlindung kepada-Mu dari siksa kubur, tiada Tuhan (yang berhak disembah) kecuali Engkau.",
+      target: 3,
+      src: "HR. Abu Dawud, Ahmad, An-Nasai, Ibnus Sunni, Al-Bukhari dalam Al-Adabul Mufrad. Hasan."
+    },
+    {
+      ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي. اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي. اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+      tr: "Ya Allah, sesungguhnya aku memohon kebajikan dan keselamatan di dunia dan akhirat. Ya Allah, sesungguhnya aku memohon kebajikan dan keselamatan dalam agama, dunia, keluarga dan hartaku. Ya Allah, tutupilah auratku (aib dan sesuatu yang tidak layak dilihat orang) dan tentramkanlah aku dari rasa takut. Ya Allah, peliharalah aku dari muka, belakang, kanan, kiri dan atasku. Aku berlindung dengan kebesaran-Mu, agar aku tidak disambar dari bawahku (oleh ular atau tenggelam dalam bumi dan lain-lain yang membuat aku jatuh).",
+      target: 1,
+      faedah: "Rasulullah ﷺ tidaklah pernah meninggalkan doa ini di pagi dan petang hari. Di dalamnya berisi perlindungan dan keselamatan pada agama, dunia, keluarga dan harta dari berbagai macam gangguan yang datang dari berbagai arah.",
+      src: "HR. Abu Dawud no. 5074, Ibnu Majah no. 3871. Shahih."
+    },
+    {
+      ar: "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَىٰ نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَىٰ مُسْلِمٍ",
+      tr: "Ya Allah, Yang Maha Mengetahui yang ghaib dan yang nyata, wahai Rabb pencipta langit dan bumi, Rabb segala sesuatu dan yang merajainya. Aku bersaksi bahwa tidak ada ilah yang berhak disembah kecuali Engkau. Aku berlindung kepada-Mu dari kejahatan diriku, setan dan balatentaranya (godaan untuk berbuat syirik pada Allah), dan aku (berlindung kepada-Mu) dari berbuat kejelekan terhadap diriku atau menyeretnya kepada seorang muslim.",
+      target: 1,
+      faedah: "Doa ini diajarkan oleh Rasulullah ﷺ pada Abu Bakr Ash-Shiddiq untuk dibaca pada pagi, petang dan saat beranjak tidur.",
+      src: "HR. Tirmidzi no. 3392, Abu Dawud no. 5067. Shahih."
+    },
+    {
+      ar: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+      tr: "Dengan nama Allah yang bila disebut, segala sesuatu di bumi dan langit tidak akan berbahaya, Dia-lah Yang Maha Mendengar lagi Maha Mengetahui.",
+      target: 3,
+      faedah: "Barangsiapa yang mengucapkan dzikir tersebut sebanyak tiga kali di pagi hari dan tiga kali di petang hari, maka tidak akan ada bahaya yang tiba-tiba memudaratkannya.",
+      src: "HR. Abu Dawud no. 5088, Tirmidzi no. 3388, Ibnu Majah no. 3869. Hasan."
+    },
+    {
+      ar: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
+      tr: "Aku ridha Allah sebagai Rabb, Islam sebagai agama dan Muhammad ﷺ sebagai nabi.",
+      target: 3,
+      faedah: "Barangsiapa yang mengucapkan dzikir ini sebanyak tiga kali di pagi hari dan tiga kali di petang hari, maka pantas baginya mendapatkan ridha Allah.",
+      src: "HR. Abu Dawud no. 5072, Tirmidzi no. 3389. Hasan."
+    },
+    {
+      ar: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ",
+      tr: "Wahai Rabb Yang Maha Hidup, wahai Rabb Yang Berdiri Sendiri (tidak butuh segala sesuatu), dengan rahmat-Mu aku minta pertolongan, perbaikilah segala urusanku dan jangan diserahkan kepadaku sekali pun sekejap mata (tanpa mendapat pertolongan dari-Mu).",
+      target: 1,
+      faedah: "Dzikir ini diajarkan oleh Nabi ﷺ pada Fathimah supaya diamalkan pagi dan petang.",
+      src: "HR. Ibnu As-Sunni, An-Nasai, Al-Bazzar, Al-Hakim. Hasan."
+    },
+    {
+      ar: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَٰذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ",
+      tr: "Kami masuk pagi, sedang kerajaan hanya milik Allah, Tuhan penguasa alam. Ya Allah, sesungguhnya aku memohon kepada-Mu agar memperoleh kebaikan, pembuka (rahmat), pertolongan, cahaya, berkah dan petunjuk di hari ini. Aku berlindung kepada-Mu dari kejelekan apa yang ada di dalamnya dan kejahatan sesudahnya.",
+      target: 1,
+      src: "HR. Abu Dawud 4/322. Hasan."
+    },
+    {
+      ar: "أَصْبَحْنَا عَلَىٰ فِطْرَةِ الْإِسْلَامِ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ، وَعَلَىٰ دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَىٰ مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
+      tr: "Di waktu pagi kami memegang agama Islam, kalimat ikhlas (kalimat syahadat), agama Nabi kami Muhammad ﷺ, dan agama bapak kami Ibrahim, yang berdiri di atas jalan yang lurus, muslim dan tidak tergolong orang-orang musyrik.",
+      target: 1,
+      src: "HR. Ahmad 3/406. Shahih sesuai syarat Bukhari Muslim."
+    },
+    {
+      ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+      tr: "Maha suci Allah, aku memuji-Nya.",
+      target: 100,
+      faedah: "Barangsiapa yang mengucapkan kalimat 'subhanallah wa bi hamdih' di pagi dan petang hari sebanyak 100 kali, maka tidak ada yang datang pada hari kiamat yang lebih baik dari yang ia lakukan kecuali orang yang mengucapkan semisal atau lebih dari itu.",
+      src: "HR. Muslim no. 2692."
+    },
+    {
+      ar: "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+      tr: "Tidak ada ilah yang berhak disembah selain Allah semata, tidak ada sekutu bagi-Nya. Bagi-Nya kerajaan dan segala pujian. Dia-lah yang berkuasa atas segala sesuatu.",
+      target: 10,
+      faedah: "Barangsiapa yang membaca dzikir tersebut di pagi hari sebanyak sepuluh kali, Allah akan mencatatkan baginya 10 kebaikan, menghapuskan baginya 10 kesalahan, ia juga mendapatkan kebaikan semisal memerdekakan 10 budak, Allah akan melindunginya dari gangguan setan hingga petang hari. Siapa yang mengucapkannya di petang hari, ia akan mendapatkan keutamaan semisal itu pula. Boleh dibaca sekali saja saat malas.",
+      src: "HR. An-Nasai, Abu Dawud, Ibnu Majah, Ahmad. Shahih."
+    },
+    {
+      ar: "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+      tr: "Tidak ada ilah yang berhak disembah selain Allah semata, tidak ada sekutu bagi-Nya. Milik Allah kerajaan dan segala pujian. Dia-lah yang berkuasa atas segala sesuatu.",
+      target: 100,
+      faedah: "Barangsiapa yang mengucapkan dzikir tersebut dalam sehari sebanyak 100 kali, maka itu seperti membebaskan 10 orang budak, dicatat baginya 100 kebaikan, dihapus baginya 100 kesalahan, dirinya akan terjaga dari gangguan setan dari pagi hingga petang hari, dan tidak ada seorang pun yang lebih baik dari yang ia lakukan kecuali oleh orang yang mengamalkan lebih dari itu.",
+      src: "HR. Bukhari no. 3293, Muslim no. 2691."
+    },
+    {
+      ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ",
+      tr: "Maha Suci Allah, aku memuji-Nya sebanyak makhluk-Nya, sejauh kerelaan-Nya, seberat timbangan 'Arsy-Nya dan sebanyak tinta tulisan kalimat-Nya.",
+      target: 3,
+      faedah: "Nabi ﷺ mengatakan pada Juwairiyah bahwa dzikir di atas telah mengalahkan dzikir yang dibaca oleh Juwairiyah dari selepas Shubuh sampai waktu Dhuha. (Khusus pagi hari)",
+      src: "HR. Muslim no. 2726."
+    },
+    {
+      ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+      tr: "Ya Allah, sungguh aku memohon kepada-Mu ilmu yang bermanfaat (bagi diriku dan orang lain), rizki yang halal dan amal yang diterima (di sisi-Mu dan mendapatkan ganjaran yang baik).",
+      target: 1,
+      faedah: "Dibaca 1 kali setelah salam dari shalat Shubuh.",
+      src: "HR. Ibnu Majah no. 925, Ahmad 6: 305. Shahih."
+    },
+    {
+      ar: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+      tr: "Aku memohon ampun kepada Allah dan bertobat kepada-Nya.",
+      target: 100,
+      src: "HR. Bukhari no. 6307, Muslim no. 2702."
+    },
+    {
+      ar: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ",
+      tr: "Ya Allah, limpahkanlah shalawat dan salam kepada Nabi kami Muhammad ﷺ.",
+      target: 10,
+      faedah: "Siapa yang bershalawat kepadaku saat pagi sepuluh kali dan sore sepuluh kali, maka dia akan mendapatkan syafaatku pada hari Kiamat.",
+      src: "HR. At-Thabrani."
+    }
+  ],
+  petang: [
+    {
+      ar: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ ۞ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+      tr: "Aku berlindung kepada Allah dari godaan syaitan yang terkutuk. Allah, tidak ada ilah (yang berhak disembah) melainkan Dia, yang hidup kekal lagi terus menerus mengurus (makhluk-Nya). Dia tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafa'at di sisi-Nya tanpa seizin-Nya. Dia mengetahui apa-apa yang di hadapan mereka dan di belakang mereka. Mereka tidak mengetahui apa-apa dari ilmu Allah melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dia tidak merasa berat memelihara keduanya. Dan Dia Maha Tinggi lagi Maha besar. (QS. Al-Baqarah: 255)",
+      target: 1,
+      faedah: "Siapa yang membacanya ketika petang, maka ia akan dilindungi (oleh Allah dari berbagai gangguan) hingga pagi.",
+      src: "HR. Al-Hakim. Dishahihkan Syaikh Al-Albani."
+    },
+    {
+      ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+      tr: "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Dialah Allah, Yang Maha Esa. Allah adalah ilah yang bergantung kepada-Nya segala urusan. Dia tidak beranak dan tiada pula diperanakkan, dan tidak ada seorang pun yang setara dengan Dia. (QS. Al-Ikhlas: 1-4)",
+      target: 3,
+      src: "HR. Abu Dawud no. 5082, Tirmidzi no. 3575. Hasan."
+    },
+    {
+      ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِنْ شَرِّ مَا خَلَقَ ۞ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۞ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+      tr: "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Aku berlindung kepada Rabb yang menguasai Shubuh, dari kejahatan makhluk-Nya, dan dari kejahatan malam apabila telah gelap gulita, dan dari kejahatan-kejahatan wanita tukang sihir yang menghembus pada buhul-buhul, dan dari kejahatan orang yang dengki apabila ia dengki. (QS. Al-Falaq: 1-5)",
+      target: 3,
+      src: "HR. Abu Dawud no. 5082, Tirmidzi no. 3575. Hasan."
+    },
+    {
+      ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ ۞ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَالنَّاسِ",
+      tr: "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Aku berlindung kepada Rabb manusia. Raja manusia. Sembahan manusia, dari kejahatan (bisikan) syaitan yang biasa bersembunyi, yang membisikkan (kejahatan) ke dalam dada manusia, dari jin dan manusia. (QS. An-Naas: 1-6)",
+      target: 3,
+      faedah: "Siapa yang mengucapkan tiga surat ini (Al-Ikhlas, Al-Falaq, An-Naas) masing-masing tiga kali ketika pagi dan petang, maka segala sesuatu akan dicukupkan untuknya.",
+      src: "HR. Abu Dawud no. 5082, Tirmidzi no. 3575. Hasan."
+    },
+    {
+      ar: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+      tr: "Kami telah memasuki waktu petang dan kerajaan hanya milik Allah, segala puji bagi Allah. Tidak ada ilah (yang berhak disembah) kecuali Allah semata, tiada sekutu bagi-Nya. Milik Allah kerajaan dan bagi-Nya pujian. Dia-lah Yang Mahakuasa atas segala sesuatu. Wahai Rabbku, aku mohon kepada-Mu kebaikan di malam ini dan kebaikan sesudahnya. Aku berlindung kepada-Mu dari kejahatan malam ini dan kejahatan sesudahnya. Wahai Rabbku, aku berlindung kepada-Mu dari kemalasan dan kejelekan di hari tua. Wahai Rabbku, aku berlindung kepada-Mu dari siksaan di neraka dan siksaan di kubur.",
+      target: 1,
+      src: "HR. Muslim no. 2723."
+    },
+    {
+      ar: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",
+      tr: "Ya Allah, dengan rahmat dan pertolongan-Mu kami memasuki waktu petang, dan dengan rahmat dan pertolongan-Mu kami memasuki waktu pagi. Dengan rahmat dan pertolongan-Mu kami hidup dan dengan kehendak-Mu kami mati. Dan kepada-Mu tempat kembali (bagi semua makhluk).",
+      target: 1,
+      src: "HR. Tirmidzi no. 3391, Abu Dawud no. 5068. Shahih."
+    },
+    {
+      ar: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+      tr: "Ya Allah, Engkau adalah Rabbku, tidak ada ilah yang berhak disembah kecuali Engkau, Engkaulah yang menciptakanku. Aku adalah hamba-Mu. Aku akan setia pada perjanjianku pada-Mu (yaitu aku akan mentauhidkan-Mu) semampuku dan aku yakin akan janji-Mu (berupa surga untukku). Aku berlindung kepada-Mu dari kejelekan yang kuperbuat. Aku mengakui nikmat-Mu kepadaku dan aku mengakui dosaku. Oleh karena itu, ampunilah aku. Sesungguhnya tiada yang mengampuni dosa kecuali Engkau. (Sayyidul Istighfar)",
+      target: 1,
+      faedah: "Barangsiapa mengucapkan dzikir ini di siang hari dalam keadaan penuh keyakinan, lalu ia mati pada hari tersebut sebelum petang hari, maka ia termasuk penghuni surga. Barangsiapa yang mengucapkannya di malam hari dalam keadaan penuh keyakinan, lalu ia mati sebelum pagi, maka ia termasuk penghuni surga.",
+      src: "HR. Bukhari no. 6306."
+    },
+    {
+      ar: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ",
+      tr: "Ya Allah, selamatkan tubuhku (dari penyakit dan yang tidak aku inginkan). Ya Allah, selamatkan pendengaranku (dari penyakit dan maksiat atau sesuatu yang tidak aku inginkan). Ya Allah, selamatkan penglihatanku, tiada Tuhan (yang berhak disembah) kecuali Engkau. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kekufuran dan kefakiran. Aku berlindung kepada-Mu dari siksa kubur, tiada Tuhan (yang berhak disembah) kecuali Engkau.",
+      target: 3,
+      src: "HR. Abu Dawud, Ahmad, An-Nasai, Ibnus Sunni, Al-Bukhari dalam Al-Adabul Mufrad. Hasan."
+    },
+    {
+      ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي. اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي. اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+      tr: "Ya Allah, sesungguhnya aku memohon kebajikan dan keselamatan di dunia dan akhirat. Ya Allah, sesungguhnya aku memohon kebajikan dan keselamatan dalam agama, dunia, keluarga dan hartaku. Ya Allah, tutupilah auratku (aib dan sesuatu yang tidak layak dilihat orang) dan tentramkanlah aku dari rasa takut. Ya Allah, peliharalah aku dari muka, belakang, kanan, kiri dan atasku. Aku berlindung dengan kebesaran-Mu, agar aku tidak disambar dari bawahku (oleh ular atau tenggelam dalam bumi dan lain-lain yang membuat aku jatuh).",
+      target: 1,
+      faedah: "Rasulullah ﷺ tidaklah pernah meninggalkan doa ini di pagi dan petang hari. Di dalamnya berisi perlindungan dan keselamatan pada agama, dunia, keluarga dan harta dari berbagai macam gangguan yang datang dari berbagai arah.",
+      src: "HR. Abu Dawud no. 5074, Ibnu Majah no. 3871. Shahih."
+    },
+    {
+      ar: "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَىٰ نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَىٰ مُسْلِمٍ",
+      tr: "Ya Allah, Yang Maha Mengetahui yang ghaib dan yang nyata, wahai Rabb pencipta langit dan bumi, Rabb segala sesuatu dan yang merajainya. Aku bersaksi bahwa tidak ada ilah yang berhak disembah kecuali Engkau. Aku berlindung kepada-Mu dari kejahatan diriku, setan dan balatentaranya (godaan untuk berbuat syirik pada Allah), dan aku (berlindung kepada-Mu) dari berbuat kejelekan terhadap diriku atau menyeretnya kepada seorang muslim.",
+      target: 1,
+      faedah: "Doa ini diajarkan oleh Rasulullah ﷺ pada Abu Bakr Ash-Shiddiq untuk dibaca pada pagi, petang dan saat beranjak tidur.",
+      src: "HR. Tirmidzi no. 3392, Abu Dawud no. 5067. Shahih."
+    },
+    {
+      ar: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+      tr: "Dengan nama Allah yang bila disebut, segala sesuatu di bumi dan langit tidak akan berbahaya, Dia-lah Yang Maha Mendengar lagi Maha Mengetahui.",
+      target: 3,
+      faedah: "Barangsiapa yang mengucapkan dzikir tersebut sebanyak tiga kali di pagi hari dan tiga kali di petang hari, maka tidak akan ada bahaya yang tiba-tiba memudaratkannya.",
+      src: "HR. Abu Dawud no. 5088, Tirmidzi no. 3388, Ibnu Majah no. 3869. Hasan."
+    },
+    {
+      ar: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
+      tr: "Aku ridha Allah sebagai Rabb, Islam sebagai agama dan Muhammad ﷺ sebagai nabi.",
+      target: 3,
+      faedah: "Barangsiapa yang mengucapkan dzikir ini sebanyak tiga kali di pagi hari dan tiga kali di petang hari, maka pantas baginya mendapatkan ridha Allah.",
+      src: "HR. Abu Dawud no. 5072, Tirmidzi no. 3389. Hasan."
+    },
+    {
+      ar: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ",
+      tr: "Wahai Rabb Yang Maha Hidup, wahai Rabb Yang Berdiri Sendiri (tidak butuh segala sesuatu), dengan rahmat-Mu aku minta pertolongan, perbaikilah segala urusanku dan jangan diserahkan kepadaku sekali pun sekejap mata (tanpa mendapat pertolongan dari-Mu).",
+      target: 1,
+      faedah: "Dzikir ini diajarkan oleh Nabi ﷺ pada Fathimah supaya diamalkan pagi dan petang.",
+      src: "HR. Ibnu As-Sunni, An-Nasai, Al-Bazzar, Al-Hakim. Hasan."
+    },
+    {
+      ar: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَٰذِهِ اللَّيْلَةِ: فَتْحَهَا، وَنَصْرَهَا وَنُورَهَا، وَبَرَكَتَهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا",
+      tr: "Kami masuk sore, sedang kerajaan hanya milik Allah, Tuhan penguasa alam. Ya Allah, sesungguhnya aku memohon kepada-Mu agar memperoleh kebaikan, pembuka (rahmat), pertolongan, cahaya, berkah dan petunjuk di malam ini. Aku berlindung kepada-Mu dari kejelekan apa yang ada di dalamnya dan kejahatan sesudahnya.",
+      target: 1,
+      src: "HR. Abu Dawud 4/322. Hasan."
+    },
+    {
+      ar: "أَمْسَيْنَا عَلَىٰ فِطْرَةِ الْإِسْلَامِ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ، وَعَلَىٰ دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَىٰ مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
+      tr: "Di waktu sore kami memegang agama Islam, kalimat ikhlas, agama Nabi kita Muhammad ﷺ, dan agama ayah kami Ibrahim, yang berdiri di atas jalan yang lurus, muslim dan tidak tergolong orang-orang musyrik.",
+      target: 1,
+      src: "HR. Ahmad 3/406-407."
+    },
+    {
+      ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+      tr: "Maha suci Allah, aku memuji-Nya.",
+      target: 100,
+      faedah: "Barangsiapa yang mengucapkan kalimat 'subhanallah wa bi hamdih' di pagi dan petang hari sebanyak 100 kali, maka tidak ada yang datang pada hari kiamat yang lebih baik dari yang ia lakukan kecuali orang yang mengucapkan semisal atau lebih dari itu.",
+      src: "HR. Muslim no. 2692."
+    },
+    {
+      ar: "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+      tr: "Tidak ada ilah yang berhak disembah selain Allah semata, tidak ada sekutu bagi-Nya. Bagi-Nya kerajaan dan segala pujian. Dia-lah yang berkuasa atas segala sesuatu.",
+      target: 10,
+      faedah: "Barangsiapa yang membaca dzikir tersebut sebanyak sepuluh kali, Allah akan mencatatkan baginya 10 kebaikan, menghapuskan 10 kesalahan, mendapatkan kebaikan semisal memerdekakan 10 budak, dan dilindungi dari gangguan setan. Boleh dibaca sekali saja saat malas.",
+      src: "HR. An-Nasai, Abu Dawud, Ibnu Majah, Ahmad. Shahih."
+    },
+    {
+      ar: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+      tr: "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk yang diciptakan-Nya.",
+      target: 3,
+      faedah: "Siapa yang mengucapkannya di petang hari, niscaya tidak ada racun atau binatang (seperti kalajengking) yang mencelakakannya di malam itu. (Khusus petang)",
+      src: "HR. Ahmad 2: 290. Shahih sesuai syarat Muslim."
+    },
+    {
+      ar: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ",
+      tr: "Ya Allah, limpahkanlah shalawat dan salam kepada Nabi kami Muhammad ﷺ.",
+      target: 10,
+      faedah: "Siapa yang bershalawat kepadaku saat pagi sepuluh kali dan sore sepuluh kali, maka dia akan mendapatkan syafaatku pada hari Kiamat.",
+      src: "HR. At-Thabrani."
+    }
+  ],
+  sholat: [
+    {
+      ar: "أَسْتَغْفِرُ اللَّهَ",
+      tr: "Aku memohon ampun kepada Allah.",
+      target: 3,
+      src: "HR. Muslim no. 591."
+    },
+    {
+      ar: "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+      tr: "Ya Allah, Engkau Maha Sejahtera, dan dari-Mu lah kesejahteraan. Maha Suci Engkau wahai Rabb pemilik Keagungan dan Kemuliaan.",
+      target: 1,
+      src: "HR. Muslim no. 591."
+    },
+    {
+      ar: "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ. اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+      tr: "Tidak ada Ilah yang berhak diibadahi dengan benar melainkan hanya Allah saja, tidak ada sekutu bagi-Nya. Kepunyaan-Nya kerajaan dan bagi-Nya segala pujian dan Dia Maha Kuasa atas segala sesuatu. Ya Allah, tidak ada yang dapat mencegah apa yang Engkau beri, dan tidak ada yang dapat memberi apa yang Engkau cegah. Tidak berguna kekayaan dan kemuliaan itu bagi pemiliknya untuk menebus dari (siksa)-Mu.",
+      target: 1,
+      src: "HR. Bukhari no. 844, Muslim no. 593."
+    },
+    {
+      ar: "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَلَا نَعْبُدُ إِلَّا إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَٰهَ إِلَّا اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الْكَافِرُونَ",
+      tr: "Tidak ada Ilah yang berhak diibadahi dengan benar melainkan hanya Allah saja, tidak ada sekutu bagi-Nya. Kepunyaan-Nya kerajaan dan bagi-Nya segala pujian dan Dia Maha Kuasa atas segala sesuatu. Tidak ada daya dan kekuatan kecuali (dengan pertolongan) Allah. Tidak ada Ilah yang berhak diibadahi dengan benar melainkan hanya Allah. Kami tidak beribadah kecuali kepada-Nya. Bagi-Nya nikmat, anugerah, dan pujian yang baik. Tidak ada Ilah yang berhak diibadahi dengan benar melainkan hanya Allah, dengan memurnikan ibadah hanya kepada-Nya, meskipun orang-orang kafir membencinya.",
+      target: 1,
+      src: "HR. Muslim no. 594."
+    },
+    {
+      ar: "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+      tr: "Tidak ada Ilah yang berhak diibadahi dengan benar melainkan hanya Allah saja, tidak ada sekutu bagi-Nya. Kepunyaan-Nya kerajaan dan bagi-Nya segala pujian. Dialah yang menghidupkan dan yang mematikan. Dan Dialah Yang Maha Kuasa atas segala sesuatu.",
+      target: 10,
+      faedah: "Khusus dibaca 10 kali setelah salam shalat Maghrib dan Subuh.",
+      src: "HR. Tirmidzi no. 3474, Ahmad 4/227."
+    },
+    {
+      ar: "سُبْحَانَ اللَّهِ",
+      tr: "Maha suci Allah.",
+      target: 33,
+      src: "HR. Muslim no. 595."
+    },
+    {
+      ar: "الْحَمْدُ لِلَّهِ",
+      tr: "Segala puji bagi Allah.",
+      target: 33,
+      src: "HR. Muslim no. 595."
+    },
+    {
+      ar: "اللَّهُ أَكْبَرُ",
+      tr: "Allah Maha Besar.",
+      target: 33,
+      src: "HR. Muslim no. 595."
+    },
+    {
+      ar: "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+      tr: "Tidak ada Ilah yang berhak diibadahi dengan benar melainkan hanya Allah saja, tidak ada sekutu bagi-Nya. Kepunyaan-Nya kerajaan dan bagi-Nya segala pujian dan Dia Maha Kuasa atas segala sesuatu.",
+      target: 1,
+      faedah: "Penyempurna tasbih (33), tahmid (33), takbir (33) menjadi 100. Diampuni dosa-dosanya meskipun sebanyak buih di lautan.",
+      src: "HR. Muslim no. 597."
+    },
+    {
+      ar: "رَبِّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ - أَوْ تَجْمَعُ - عِبَادَكَ",
+      tr: "Ya Rabbku, lindungilah aku dari siksa-Mu kelak di hari saat Engkau membangkitkan atau mengumpulkan para hamba-Mu.",
+      target: 1,
+      src: "HR. Muslim no. 709."
+    },
+    {
+      ar: "اللَّهُمَّ اغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، وَمَا أَسْرَفْتُ، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، لَا إِلَٰهَ إِلَّا أَنْتَ",
+      tr: "Ya Allah, ampunilah dosa-dosaku yang telah lalu dan akan datang, yang aku rahasiakan dan aku terang-terangan, yang aku berlebih-lebihan padanya, dan apa yang Engkau lebih tahu daripada aku. Engkaulah Yang Maha Mendahulukan dan Engkaulah Yang Maha Mengakhirkan, tidak ada sesembahan yang berhak diibadahi kecuali Engkau.",
+      target: 1,
+      src: "HR. Abu Dawud no. 1509, Ibnu Khuzaimah no. 743."
+    },
+    {
+      ar: "اللَّهُمَّ أَعِنِّي عَلَىٰ ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ",
+      tr: "Ya Allah, bantulah aku agar bisa selalu mengingat-Mu, bersyukur kepada-Mu dan beribadah dengan baik kepada-Mu.",
+      target: 1,
+      src: "HR. Abu Dawud no. 1522, An-Nasai 3/53, Ahmad 36/429."
+    },
+    {
+      ar: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+      tr: "Allah, tidak ada ilah (yang berhak disembah) melainkan Dia, yang hidup kekal lagi terus menerus mengurus (makhluk-Nya). Dia tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafa'at di sisi-Nya tanpa seizin-Nya. Dia mengetahui apa-apa yang di hadapan mereka dan di belakang mereka. Mereka tidak mengetahui apa-apa dari ilmu Allah melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dia tidak merasa berat memelihara keduanya. Dan Dia Maha Tinggi lagi Maha besar. (QS. Al-Baqarah: 255)",
+      target: 1,
+      faedah: "Barang siapa yang membaca Ayat Kursi setiap selesai menunaikan shalat fardhu (wajib), maka tidak ada yang menghalanginya masuk surga selain kematian.",
+      src: "HR. An-Nasai, At-Thabrani. Shahih."
+    },
+    {
+      ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+      tr: "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Dialah Allah, Yang Maha Esa. Allah adalah ilah yang bergantung kepada-Nya segala urusan. Dia tidak beranak dan tiada pula diperanakkan, dan tidak ada seorang pun yang setara dengan Dia. (QS. Al-Ikhlas: 1-4)",
+      target: 1,
+      src: "HR. Abu Dawud no. 1523, Tirmidzi no. 2903. Shahih."
+    },
+    {
+      ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِنْ شَرِّ مَا خَلَقَ ۞ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۞ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+      tr: "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Aku berlindung kepada Rabb yang menguasai Shubuh, dari kejahatan makhluk-Nya, dan dari kejahatan malam apabila telah gelap gulita, dan dari kejahatan-kejahatan wanita tukang sihir yang menghembus pada buhul-buhul, dan dari kejahatan orang yang dengki apabila ia dengki. (QS. Al-Falaq: 1-5)",
+      target: 1,
+      src: "HR. Abu Dawud no. 1523, Tirmidzi no. 2903. Shahih."
+    },
+    {
+      ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ ۞ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَالنَّاسِ",
+      tr: "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Aku berlindung kepada Rabb manusia. Raja manusia. Sembahan manusia, dari kejahatan (bisikan) syaitan yang biasa bersembunyi, yang membisikkan (kejahatan) ke dalam dada manusia, dari jin dan manusia. (QS. An-Naas: 1-6)",
+      target: 1,
+      faedah: "Uqbah bin Amir berkata: Rasulullah ﷺ memerintahkanku agar membaca surat Al-Mu'awwidzat (Al-Ikhlas, Al-Falaq, dan An-Nas) setiap selesai menunaikan shalat.",
+      src: "HR. Abu Dawud no. 1523, Tirmidzi no. 2903. Shahih."
+    }
+  ]
+};
+
+const STORAGE_KEY = 'dzikirCounters_v1';
+let counters = {};
+
+try {
+  counters = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+} catch (e) { counters = {}; }
+
+function saveCounters() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(counters)); } catch(e) {}
+}
+
+function getCount(tab, idx) {
+  const key = tab + '_' + idx;
+  return counters[key] || 0;
+}
+
+function setCount(tab, idx, val) {
+  const key = tab + '_' + idx;
+  if (val <= 0) delete counters[key];
+  else counters[key] = val;
+  saveCounters();
+}
+
+function renderTab(tabName) {
+  const list = document.getElementById('list-' + tabName);
+  const items = dzikirData[tabName];
+  list.innerHTML = items.map((item, idx) => {
+    const count = getCount(tabName, idx);
+    const completed = count >= item.target;
+    const arabicClass = item.ar.length > 200 ? 'arabic small' : 'arabic';
+    return `
+      <article class="dzikir-card ${completed ? 'completed' : ''}" data-tab="${tabName}" data-idx="${idx}">
+        <div class="card-header">
+          <span class="card-num">No. ${idx + 1}</span>
+          <span class="card-target">${item.target}×${completed ? ' <span class="checkmark">✓</span>' : ''}</span>
+        </div>
+        <div class="${arabicClass}">${item.ar}</div>
+        <div class="translation">${item.tr}</div>
+        ${item.faedah ? `<div class="faedah"><strong>Faedah:</strong> ${item.faedah}</div>` : ''}
+        <div class="source">${item.src}</div>
+        <div class="counter-row">
+          <button class="counter-btn" onclick="incrementCount('${tabName}', ${idx})">
+            <span class="counter-display"><span class="cur">${count}</span><span class="target">/${item.target}</span></span>
+            <span>Tap</span>
+          </button>
+          <button class="counter-reset" onclick="resetCount('${tabName}', ${idx})" aria-label="Reset">↺</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function renderAll() {
+  ['pagi', 'petang', 'sholat'].forEach(renderTab);
+}
+
+function incrementCount(tab, idx) {
+  const cur = getCount(tab, idx);
+  const target = dzikirData[tab][idx].target;
+  if (cur >= target) {
+    setCount(tab, idx, 1);
+  } else {
+    setCount(tab, idx, cur + 1);
+  }
+  const card = document.querySelector(`[data-tab="${tab}"][data-idx="${idx}"]`);
+  if (card) {
+    const newCount = getCount(tab, idx);
+    const completed = newCount >= target;
+    card.classList.toggle('completed', completed);
+    card.querySelector('.cur').textContent = newCount;
+    const headerTarget = card.querySelector('.card-target');
+    headerTarget.innerHTML = `${target}×${completed ? ' <span class="checkmark">✓</span>' : ''}`;
+    if (navigator.vibrate) navigator.vibrate(completed ? [40, 40, 40] : 15);
+  }
+}
+
+function resetCount(tab, idx) {
+  setCount(tab, idx, 0);
+  const card = document.querySelector(`[data-tab="${tab}"][data-idx="${idx}"]`);
+  if (card) {
+    card.classList.remove('completed');
+    card.querySelector('.cur').textContent = '0';
+    const target = dzikirData[tab][idx].target;
+    card.querySelector('.card-target').innerHTML = `${target}×`;
+  }
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('pane-' + tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+document.getElementById('resetAllBtn').addEventListener('click', () => {
+  if (confirm('Reset semua hitungan dzikir?')) {
+    counters = {};
+    saveCounters();
+    renderAll();
+  }
+});
+
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  showInstallBanner(true);
+});
+
+function showInstallBanner(withButton) {
+  const banner = document.getElementById('installBanner');
+  if (withButton && deferredPrompt) {
+    banner.querySelector('.install-banner-text').innerHTML = '<strong>Pasang sebagai aplikasi</strong><br>Akses cepat dari layar utama HP';
+    if (!banner.querySelector('.install-now')) {
+      const btn = document.createElement('button');
+      btn.className = 'install-now';
+      btn.textContent = 'Pasang';
+      btn.onclick = async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          banner.classList.remove('show');
+        }
+      };
+      banner.insertBefore(btn, banner.querySelector('.close-x'));
+    }
+  }
+  setTimeout(() => banner.classList.add('show'), 1500);
+}
+
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+const hasSeenHint = localStorage.getItem('seenInstallHint');
+if (!isStandalone && !hasSeenHint) {
+  setTimeout(() => {
+    document.getElementById('installBanner').classList.add('show');
+    localStorage.setItem('seenInstallHint', '1');
+  }, 3000);
+}
+
+renderAll();
+
+window.incrementCount = incrementCount;
+window.resetCount = resetCount;
+</script>
+</body>
+</html>
